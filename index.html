@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Hệ thống quản lý đơn hàng</title>
+
+<style>
+body{
+font-family:Arial;
+background:#f4f4f4;
+padding:20px;
+}
+
+.header{
+background:#ff6600;
+color:white;
+padding:15px;
+border-radius:8px;
+margin-bottom:20px;
+}
+
+.card{
+background:white;
+padding:20px;
+border-radius:8px;
+margin-bottom:20px;
+}
+
+input,select{
+padding:10px;
+margin:5px;
+width:200px;
+}
+
+button{
+background:#ff6600;
+color:white;
+border:none;
+padding:10px 15px;
+cursor:pointer;
+}
+
+table{
+width:100%;
+border-collapse:collapse;
+background:white;
+}
+
+th,td{
+border:1px solid #ddd;
+padding:10px;
+text-align:center;
+}
+
+th{
+background:#ff6600;
+color:white;
+}
+</style>
+
+</head>
+<body>
+
+<div class="header">
+<h1>📦 Hệ thống quản lý và theo dõi đơn hàng</h1>
+</div>
+
+<div class="card">
+
+<h3>Thêm đơn hàng</h3>
+
+<input id="maDon" placeholder="Mã đơn">
+
+<input id="khachHang" placeholder="Khách hàng">
+
+<select id="trangThai">
+<option>Chờ xác nhận</option>
+<option>Đang chuẩn bị hàng</option>
+<option>Đang vận chuyển</option>
+<option>Đang giao hàng</option>
+<option>Giao thành công</option>
+</select>
+
+<button onclick="themDon()">
+Thêm
+</button>
+
+</div>
+
+<table>
+
+<thead>
+<tr>
+<th>Mã đơn</th>
+<th>Khách hàng</th>
+<th>Trạng thái</th>
+<th>Xóa</th>
+</tr>
+</thead>
+
+<tbody id="dsDon">
+
+</tbody>
+
+</table>
+
+<script>
+
+function themDon(){
+
+let ma=
+document.getElementById("maDon").value;
+
+let kh=
+document.getElementById("khachHang").value;
+
+let tt=
+document.getElementById("trangThai").value;
+
+document.getElementById("dsDon").innerHTML += `
+<tr>
+<td>${ma}</td>
+<td>${kh}</td>
+<td>${tt}</td>
+<td>
+<button onclick="this.parentElement.parentElement.remove()">
+Xóa
+</button>
+</td>
+</tr>
+`;
+
+}
+
+</script>
+
+</body>
+</html>
